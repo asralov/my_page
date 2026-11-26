@@ -4,10 +4,12 @@ import ProjectsSection from "./components/ProjectsSection";
 import SkillsSection from "./components/SkillsSection";
 import ContactSection from "./components/ContactSection";
 import { Analytics } from "@vercel/analytics/next";
+import ScrollProgress from "./components/ScrollProgress";
 
-export default function MinimalModernPortfolio(): React.JSX.Element {
+export default function PortfolioPage(): React.JSX.Element {
   return (
     <>
+      <ScrollProgress />
       <Navigation />
       <main id="main-content" tabIndex={-1} className="relative min-h-screen">
         {/* Main Page Sections */}

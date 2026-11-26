@@ -1,6 +1,6 @@
 ﻿"use client";
 import { useEffect, useRef, useState } from "react";
-import { Copy, Check, ArrowUpRight } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 export default function ContactSection() {
   const [status, setStatus] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -26,24 +26,21 @@ export default function ContactSection() {
   return (
     <section id="contact" className="section-shell contact-section">
       <div className="content-shell">
-        <p className="eyebrow">03 / Say hello</p>
+        <p className="eyebrow">03 / Contact</p>
         <div className="contact-layout">
           <div>
             <h2 className="section-title">
-              Good things start
-              <br />
-              with a <span className="accent-text">conversation.</span>
+              Get in touch.
             </h2>
             <p className="text-muted mt-6 max-w-lg leading-relaxed">
-              I’m exploring full-time software engineering opportunities. Have a
-              team, a project, or an interesting problem in mind? Let’s talk.
+              I’m looking for full-time software engineering roles. If you’re
+              hiring or want to talk about a project, email me.
             </p>
           </div>
           <div className="contact-links">
-            <span className="eyebrow">DIRECT LINE</span>
+            <span className="eyebrow">EMAIL</span>
             <a className="email-link" href={`mailto:${email}`}>
               {email}
-              <ArrowUpRight size={22} />
             </a>
             <button
               type="button"
@@ -67,22 +64,22 @@ export default function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub ↗
+                GitHub
               </a>
               <a
                 href="https://www.linkedin.com/in/abrorjon-asralov/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                LinkedIn ↗
+                LinkedIn
               </a>
             </div>
           </div>
         </div>
         <footer className="site-footer">
           <span>© 2026 Abror Asralov</span>
-          <span>Built with curiosity. And TypeScript.</span>
-          <a href="#home">Back to top ↑</a>
+          <span>Designed and built by Abror Asralov.</span>
+          <a href="#home">Back to top</a>
         </footer>
       </div>
     </section>

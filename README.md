@@ -1,4 +1,4 @@
-﻿# Abror Asralov — Software Engineer
+# Abror Asralov — Software Engineer
 
 Personal portfolio built with Next.js App Router, React, TypeScript, Tailwind CSS, and Framer Motion. Production URL: https://asralov.vercel.app.
 
@@ -36,12 +36,12 @@ The tests use Node's built-in test runner and require the server at http://local
 
 - [Project data](app/data/projects.ts): typed records for the eleven additional projects.
 - [Featured Storm section](app/components/ProjectsSection.tsx): project copy, stack, screenshot and release links.
-- [Project grid](app/components/ProjectGrid.tsx): shared card presentation, ordering and category filters.
+- [Project index](app/components/ProjectGrid.tsx): text-first project entries, ordering and category filters.
 - [Hero](app/components/HeroSection.tsx), [skills](app/components/SkillsSection.tsx), and [contact](app/components/ContactSection.tsx): personal content.
 - [Styles](app/globals.css) and [Tailwind configuration](tailwind.config.ts): shared spacing, fonts, motion and focus treatment.
 - [Layout metadata](app/layout.tsx) and [social image](app/opengraph-image.tsx): canonical URL and previews.
 
-The Storm screenshot is the original [dashboard image](https://github.com/asralov/storm/blob/main/docs/images/dashboard.png) from the owner's repository. Its card crops the tall screenshot visually; selecting it opens the complete image. Existing illustrative thumbnails are identified as illustrations in alt text.
+The Storm screenshot is the original [dashboard image](https://github.com/asralov/storm/blob/main/docs/images/dashboard.png) from the project repository. Selecting it opens the complete image. The project index is text-first and does not use thumbnails.
 
 The existing resume is preserved at [resume_updated.pdf](public/resume_updated.pdf). Confirm its contents are current before sharing it with employers.
 
@@ -53,7 +53,7 @@ Review the [validation report](docs/validation.md) before deploying. This change
 
 ## Portfolio v3
 
-See the [v3 design and verification report](docs/v3/README.md) for the Midnight Indigo palette, typography, project gallery behavior, before/after screenshots, and current browser checks. The previous v2 report remains historical.
+The [v3 design and verification report](docs/v3/README.md) is an archived record of an earlier visual iteration. The current design follows the portfolio rules in [AGENTS.md](AGENTS.md).
 
 The gallery initially shows 3 projects on mobile and 5 at widths of 768px or more, including Storm. View More reveals two at a time. All twelve projects and category filters remain available.
 

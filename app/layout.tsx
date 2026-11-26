@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Inter, IBM_Plex_Mono, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const body = Inter({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
-const geistMono = JetBrains_Mono({
-  variable: "--font-geist-mono",
+const mono = IBM_Plex_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
+  weight: "400",
 });
 
-const display = Space_Grotesk({
+const editorial = DM_Serif_Display({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
-const title = "Abror Asralov — Software Engineer";
+const title = "Abror Asralov - Software Engineer";
 const description =
-  "Software engineer building web applications and engineering tools. Explore Storm, a local-first HTTP performance testing tool, and more projects by Abror Asralov.";
+  "Portfolio of Abror Asralov, a software engineer. Projects include web applications, engineering tools, and games.";
 export const metadata: Metadata = {
   metadataBase: new URL("https://asralov.vercel.app"),
   title,
@@ -52,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable}`}
+      className={`${body.variable} ${mono.variable} ${editorial.variable}`}
     >
       <body className="font-sans antialiased">{children}</body>
     </html>

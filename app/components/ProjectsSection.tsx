@@ -1,5 +1,5 @@
-import Image from "next/image";
 import ProjectGrid from "./ProjectGrid";
+import RevealImage from "./RevealImage";
 const tags = [
   "Go",
   "React",
@@ -16,23 +16,22 @@ export default function ProjectsSection() {
           <div>
             <p className="eyebrow">01 / Selected work</p>
             <h2 className="section-title">
-              Ideas into
+              Selected
               <br />
-              <span className="text-muted">working software.</span>
+              <span className="text-muted">projects.</span>
             </h2>
           </div>
           <p className="section-intro">
-            Tools, experiments, and a few playable worlds. A look at what I
-            build and how I think.
+            A selection of software and games I built.
           </p>
         </div>
         <ProjectGrid>
           <article className="storm-card" data-project="storm">
             <div className="storm-copy">
               <div className="flex flex-wrap gap-3 items-center">
-                <span className="eyebrow mb-0">FEATURED / DEVELOPER TOOL</span>
+                <span className="eyebrow mb-0">DEVELOPER TOOL</span>
                 <span className="release-label">
-                  <span className="status-dot" /> Windows beta
+                  Windows beta
                 </span>
               </div>
               <h3>Storm</h3>
@@ -42,10 +41,7 @@ export default function ProjectsSection() {
                 Performance Analysis
               </p>
               <p className="text-muted leading-relaxed mt-5">
-                A local-first tool for understanding HTTP performance.
-                Concurrent load generation, live charts, stepped testing, and
-                breakpoint discovery — with persistent history and run
-                comparisons.
+                Storm runs HTTP load tests locally. It generates concurrent traffic, charts latency and throughput, and helps find a service breaking point. Saved test history makes it easy to compare runs.
               </p>
               <ul aria-label="Storm technologies" className="tags mt-6">
                 {tags.map((tag) => (
@@ -59,7 +55,7 @@ export default function ProjectsSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Source Code <span className="sr-only">for Storm</span> ↗
+                  Source Code <span className="sr-only">for Storm</span>
                 </a>
                 <a
                   className="button-secondary"
@@ -67,34 +63,13 @@ export default function ProjectsSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Download Beta ↗
+                  Download Beta
                 </a>
               </div>
             </div>
             <figure className="storm-visual">
-              <div className="window-bar">
-                <span aria-hidden="true">● ● ●</span>
-                <span>storm / performance workspace</span>
-                <span aria-hidden="true">↗</span>
-              </div>
-              <a
-                href="/storm-dashboard.png"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open full Storm dashboard screenshot"
-                className="storm-screen"
-              >
-                <Image
-                  src="/storm-dashboard.png"
-                  alt="Real Storm dashboard with test configuration, throughput and latency charts"
-                  width={1223}
-                  height={2594}
-                  sizes="(max-width: 767px) 95vw, 660px"
-                />
-              </a>
-              <figcaption>
-                LOCAL-FIRST <span>Inspect the full dashboard ↗</span>
-              </figcaption>
+              <RevealImage />
+              <figcaption>Storm dashboard. Open the full image.</figcaption>
             </figure>
           </article>
         </ProjectGrid>

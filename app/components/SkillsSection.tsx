@@ -43,7 +43,7 @@ export default function SkillsSection() {
     <section id="skills" className="section-shell skills-section">
       <div className="content-shell">
         <p className="eyebrow">02 / The toolkit</p>
-        <h2 className="section-title">A practical toolkit.</h2>
+        <h2 className="section-title">Tools I use.</h2>
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {groups.map((group) => (
             <div key={group.key} className="skill-group">

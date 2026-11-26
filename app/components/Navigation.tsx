@@ -69,7 +69,7 @@ export default function Navigation() {
             rel="noopener noreferrer"
             className="nav-resume"
           >
-            Resume ↗
+            Resume
           </a>
         </div>
       </nav>

@@ -10,12 +10,12 @@ export default {
     extend: {
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],
-        sans: ["var(--font-geist-sans)", "Arial", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "monospace"],
+        sans: ["var(--font-body)", "Arial", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        background: "var(--paper)",
+        foreground: "var(--ink)",
       },
     },
   },

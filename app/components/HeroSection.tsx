@@ -1,36 +1,88 @@
 ﻿"use client";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
+import { motion } from "framer-motion";
+import type { MouseEvent } from "react";
+import { Github } from "lucide-react";
+import useMotionPreference from "./useMotionPreference";
+
+const motionEase = [0.22, 1, 0.36, 1] as const;
+
+function moveMagnet(event: MouseEvent<HTMLAnchorElement>) {
+  if (
+    event.currentTarget.ownerDocument.defaultView?.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches
+  ) {
+    return;
+  }
+
+  const bounds = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - bounds.left - bounds.width / 2) * 0.08;
+  const y = (event.clientY - bounds.top - bounds.height / 2) * 0.08;
+  event.currentTarget.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+}
+
+function resetMagnet(event: MouseEvent<HTMLAnchorElement>) {
+  event.currentTarget.style.transform = "translate3d(0, 0, 0)";
+}
 
 export default function HeroSection() {
-  const reduced = useReducedMotion();
+  const reduced = useMotionPreference();
+  const reveal = (delay: number) =>
+    reduced
+      ? {}
+      : {
+          initial: { y: 12, opacity: 0 },
+          animate: { y: 0, opacity: 1 },
+          transition: { duration: 0.8, delay, ease: motionEase },
+        };
+
   return (
     <section id="home" className="hero section-shell">
       <div className="content-shell hero-grid">
-        <motion.div initial={false} animate={{ y: 0 }} className="hero-copy">
-          <p className="eyebrow hero-enter">
-            <span className="status-dot" /> Open to software engineering roles
-          </p>
-          <h1 className="hero-name hero-enter">
-            Abror
-            <br />
-            <span>
-              Asralov<span className="accent-dot">.</span>
+        <div className="hero-copy">
+          <motion.p className="eyebrow" {...reveal(0)}>
+            Available for software engineering roles
+          </motion.p>
+          <h1 className="hero-name" aria-label="Abror Asralov">
+            <span className="hero-line-mask" aria-hidden="true">
+              <motion.span
+                className="hero-line-content"
+                initial={reduced ? false : { y: "110%" }}
+                animate={reduced ? undefined : { y: "0%" }}
+                transition={{ duration: 0.9, delay: 0.06, ease: motionEase }}
+              >
+                Abror
+              </motion.span>
+            </span>
+            <span className="hero-line-mask" aria-hidden="true">
+              <motion.span
+                className="hero-line-content hero-name-accent"
+                initial={reduced ? false : { y: "110%" }}
+                animate={reduced ? undefined : { y: "0%" }}
+                transition={{ duration: 0.9, delay: 0.13, ease: motionEase }}
+              >
+                Asralov<span className="accent-dot">.</span>
+              </motion.span>
             </span>
           </h1>
-          <p className="hero-role hero-enter">
+          <motion.p className="hero-role" {...reveal(0.22)}>
             Software engineer.
             <br />
-            <span className="text-muted">Curious by default.</span>
-          </p>
-          <p className="hero-description hero-enter">
-            I build web applications and engineering tools — from interactive
-            algorithms to understanding how systems perform.
-          </p>
-          <div className="flex flex-wrap gap-3 hero-enter mt-8">
-            <a href="#projects" className="button-primary">
-              Explore projects <ArrowDown size={17} />
+            <span className="text-muted">Web applications and developer tools.</span>
+          </motion.p>
+          <motion.p className="hero-description" {...reveal(0.3)}>
+            I build web applications and developer tools, including interactive
+            algorithm visualizations and software for testing system performance.
+          </motion.p>
+          <motion.div className="flex flex-wrap gap-3 mt-8" {...reveal(0.38)}>
+            <a
+              href="#projects"
+              className="button-primary"
+              onMouseMove={reduced ? undefined : moveMagnet}
+              onMouseLeave={reduced ? undefined : resetMagnet}
+            >
+              View projects
             </a>
             <a
               href="/my_resume.pdf"
@@ -38,7 +90,7 @@ export default function HeroSection() {
               rel="noopener noreferrer"
               className="button-secondary"
             >
-              View resume <ArrowUpRight size={17} />
+              View resume
             </a>
             <a
               href="https://github.com/asralov"
@@ -49,8 +101,8 @@ export default function HeroSection() {
             >
               <Github size={21} />
             </a>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
         <motion.figure
           initial={false}
           whileHover={reduced ? undefined : { y: -4 }}
@@ -58,8 +110,8 @@ export default function HeroSection() {
           className="portrait-card"
         >
           <div className="portrait-topline">
-            <span>THE PERSON BEHIND THE CODE</span>
-            <span aria-hidden="true">↗</span>
+            <span>COMPUTER SCIENCE / UNIVERSITY OF ARIZONA</span>
+            <span aria-hidden="true">AB / 2026</span>
           </div>
           <div className="portrait-image">
             <Image
@@ -77,7 +129,7 @@ export default function HeroSection() {
               <br />
               <strong>University of Arizona</strong>
             </span>
-            <span className="portrait-year">'26</span>
+            <span className="portrait-year">&apos;26</span>
           </figcaption>
         </motion.figure>
         <div className="hero-bottom">
@@ -85,7 +137,7 @@ export default function HeroSection() {
             WEB APPLICATIONS <span aria-hidden="true">/</span> ENGINEERING TOOLS
           </span>
           <a href="#projects">
-            Selected work below <ArrowDown size={14} />
+            Projects
           </a>
         </div>
       </div>
